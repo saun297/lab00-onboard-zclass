@@ -1,0 +1,17 @@
+#!/bin/sh
+# Pre-commit hook: kiểm tra toàn vẹn hash-chain và tự động stage thư mục prompts/
+set -e
+
+if [ -d "prompts" ]; then
+  if command -v uv >/dev/null 2>&1; then
+    uv run python tools/promptlog/verify_log.py
+  elif command -v python >/dev/null 2>&1; then
+    python tools/promptlog/verify_log.py
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 tools/promptlog/verify_log.py
+  else
+    echo "[FAIL] Không tìm thấy uv, python hoặc python3 để kiểm tra prompts/." >&2
+    exit 1
+  fi
+  git add prompts/
+fi

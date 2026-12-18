@@ -1,0 +1,17 @@
+# .gitignore — Repo Onboard & Kick-off Sinh viên
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.lab/
+.lab/pending_sync.jsonl
+.lab/rejected_sync.jsonl
+.zstore-lab/
+credentials.json

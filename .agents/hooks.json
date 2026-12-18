@@ -1,0 +1,18 @@
+{
+  "zstore-prompt-logger": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python ../tools/promptlog/log_prompt.py --tool gemini --phase before",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ../tools/promptlog/log_prompt.py --tool gemini --phase after",
+        "timeout": 10
+      }
+    ]
+  }
+}

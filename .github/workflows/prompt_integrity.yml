@@ -1,0 +1,31 @@
+name: Prompt Log Integrity Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-prompt-log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify prompt hash-chain
+        run: python tools/promptlog/verify_log.py
+
+      - name: Check append-only prompt logs
+        run: |
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            DELETED=$(git diff --numstat HEAD~1 HEAD -- prompts/ | awk '$2 > 0 && $3 ~ /\.jsonl$/ {print $3 ": -" $2 " lines"}')
+            if [ -n "$DELETED" ]; then
+              echo "::error::Phát hiện xóa/sửa dòng trong lịch sử prompts/*.jsonl:"
+              echo "$DELETED"
+              exit 1
+            fi
+          fi

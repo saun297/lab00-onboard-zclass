@@ -1,0 +1,6 @@
+{
+  "662b46e8f45dcc361bb619fab11523edcce05051683664013466bc383f6e624f": "Đã hoàn tất bước kick-off lab00: ghi log chuẩn SHA-256 hash-chain và kiểm chứng đường ống đồng bộ tới zClass.",
+  "824a8c13be62998ebcc835bca1e7717cfd81ccf2c0c5335d81aa57a5d69f262c": "Đã hoàn tất bước kick-off lab00: ghi log chuẩn SHA-256 hash-chain và kiểm chứng đường ống đồng bộ tới zClass.",
+  "56b32c779da4b55d29065f6a3583de3828d2b05a00394d3f61c720e94924a35f": "Mình đã đọc file [hello_zstore.py](file:///D:/ZClass/onboard-zclass/sandbox/hello_zstore.py) (và đối chiếu với [test_hello.py](file:///D:/ZClass/onboard-zclass/sandbox/test_hello.py)).\n1. Giải thích từng dòng trong [hello_zstore.py](file:/…",
+  "58fbe4b1eecbd5564a9d37d77e6802435228acd86f3fba10952a969df56bf2b3": "Mình đã hoàn thiện cả 2 hàm trong [hello_zstore.py](file:///D:/ZClass/onboard-zclass/sandbox/hello_zstore.py) và chạy `uv run pytest sandbox/ -v` — toàn bộ **11/11 test đã pass** (`11 passed in 0.15s`).\n1. **File đã thay đổi**"
+}

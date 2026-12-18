@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboard zClass — Hướng dẫn Cài đặt &amp; Kick-off Buổi 0 (Z-Store 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0D9488;
+      --primary-dark: #0F766E;
+      --primary-soft: #F0FDFA;
+      --primary-border: #99F6E4;
+      --blue: #1E40AF;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #DC2626;
+      --rose-soft: #FEF2F2;
+      --rose-border: #FECACA;
+      --bg: #F1F5F9;
+      --slide-bg: #F8FAFC;
+      --card: #FFFFFF;
+      --muted: #E2E8F0;
+      --fg: #0F172A;
+      --fg-muted: #475569;
+      --border: #CBD5E1;
+      --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-deck: 0 20px 50px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(203, 213, 225, 0.75);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+    body { background-image: radial-gradient(rgba(13, 148, 136, 0.10) 1px, transparent 1px); background-size: 24px 24px; display: flex; flex-direction: column; overflow: hidden; }
+
+    .topbar { height: 52px; padding: 0 24px; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--fg); }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%); color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; font-weight: 800; }
+    .brand-sub { color: var(--fg-muted); font-weight: 500; padding-left: 10px; border-left: 1px solid var(--border); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn:focus-visible, .thumb-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .btn-icon { width: 34px; padding: 0; justify-content: center; }
+    .counter { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); border: 1px solid var(--primary-border); padding: 4px 11px; border-radius: 999px; min-width: 64px; text-align: center; }
+
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 26px 14px; min-height: 0; }
+    .deck-frame { width: 100%; max-width: 1180px; height: 100%; max-height: 675px; aspect-ratio: 16 / 9; background: var(--slide-bg); border-radius: 18px; box-shadow: var(--shadow-deck); overflow: hidden; display: flex; flex-direction: column; }
+    .progress-track { height: 4px; width: 100%; background: var(--primary-border); flex-shrink: 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-dark), var(--primary)); transition: width 240ms ease; }
+    .viewport { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+
+    .slide { position: absolute; inset: 0; padding: 30px 42px 20px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity 240ms ease, transform 240ms ease, visibility 240ms ease; overflow-y: auto; }
+    .slide.is-active { opacity: 1; visibility: visible; transform: translateX(0); }
+
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 5px; }
+    .slide-title { font-size: clamp(22px, 2.35vw, 30px); font-weight: 800; color: var(--fg); letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 7px; }
+    .slide-lead { font-size: 14px; color: var(--fg-muted); max-width: 84ch; margin-bottom: 14px; }
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 0; }
+
+    .deck-footer { height: 36px; padding: 0 42px; border-top: 1px solid #E2E8F0; background: rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--fg-muted); flex-shrink: 0; }
+    kbd { font-family: var(--font-mono); font-size: 11px; background: var(--card); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; color: var(--fg); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
+    .grid-asym { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; align-items: center; }
+
+    .card { background: var(--card); border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-card); }
+    .card-teal { border-left: 4px solid var(--primary); }
+    .card-blue { background: var(--blue-soft); border: 1px solid var(--blue-border); border-left: 4px solid var(--blue); }
+    .card-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber); }
+    .card-rose { background: var(--rose-soft); border: 1px solid var(--rose-border); border-left: 4px solid var(--rose); }
+
+    .card-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--fg); margin-bottom: 7px; }
+    .card-blue .card-title { color: #1E3A8A; }
+    .card-amber .card-title { color: #92400E; }
+    .card-rose .card-title { color: #991B1B; }
+    .card p, .card li { font-size: 12.6px; color: var(--fg); line-height: 1.52; }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .clean-list li { position: relative; padding-left: 14px; }
+    .clean-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.4px; line-height: 1.48; }
+    .check-box { width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--primary); background: var(--primary-soft); flex-shrink: 0; margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--primary-dark); }
+
+    code { font-family: var(--font-mono); font-size: 0.85em; background: #E2E8F0; color: #0F172A; padding: 1.5px 5px; border-radius: 5px; font-weight: 500; }
+
+    .code-block { font-family: var(--font-mono); font-size: 11.6px; background: #0F172A; color: #E2E8F0; padding: 12px 14px; border-radius: 9px; line-height: 1.65; overflow-x: auto; }
+    .code-block .c { color: #94A3B8; }
+    .code-block .p { color: #2DD4BF; user-select: none; }
+    .code-block .k { color: #FDE68A; }
+
+    .hero-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-dark); font-size: 12px; font-weight: 700; }
+    .hero-title { font-size: clamp(28px, 3.3vw, 41px); font-weight: 800; color: var(--fg); letter-spacing: -0.03em; line-height: 1.15; margin: 12px 0; }
+    .hero-title span { color: var(--primary); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .kpi-box { background: var(--card); border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow-card); }
+    .kpi-val { font-family: var(--font-mono); font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+    .kpi-lbl { font-size: 11.5px; color: var(--fg-muted); font-weight: 600; margin-top: 2px; }
+
+    .step-num { width: 26px; height: 26px; border-radius: 999px; background: var(--primary); color: #FFF; font-family: var(--font-mono); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--primary-border); margin-bottom: 7px; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid #E2E8F0; }
+    table.data-table th, table.data-table td { padding: 6.5px 10px; text-align: left; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    table.data-table th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; font-size: 11.5px; }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .overview-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); z-index: 50; display: none; align-items: center; justify-content: center; padding: 28px; }
+    .overview-modal.is-open { display: flex; }
+    .overview-dialog { background: var(--card); border-radius: 16px; max-width: 820px; width: 100%; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25); }
+    .overview-header { padding: 16px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .overview-grid { padding: 20px 22px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .thumb-card { text-align: left; background: var(--slide-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; font-family: var(--font-sans); }
+    .thumb-card.is-current { border: 2px solid var(--primary); background: var(--primary-soft); }
+    .thumb-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .thumb-title { font-size: 13.5px; font-weight: 700; color: var(--fg); }
+
+    @media (max-width: 920px) {
+      .stage { padding: 10px; }
+      .deck-frame { max-height: none; aspect-ratio: auto; }
+      .slide { padding: 20px; }
+      .grid-2, .grid-3, .grid-5, .grid-asym, .kpi-row { grid-template-columns: 1fr; }
+      .brand-sub, .footer-keys { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>zClass · Onboard (Buổi 0)</span>
+      <span class="brand-sub">slide_onboard.html · Thiết lập môi trường &amp; Kick-off AI Prompt Log</span>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn" id="btnOverview" title="Xem mục lục (O)">Mục lục</button>
+      <button type="button" class="btn btn-icon" id="btnPrev" aria-label="Slide trước">‹</button>
+      <span class="counter" id="counter">1 / 5</span>
+      <button type="button" class="btn btn-icon" id="btnNext" aria-label="Slide tiếp theo">›</button>
+      <button type="button" class="btn" id="btnFullscreen" title="Toàn màn hình (F)">Toàn màn hình</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="deck-frame" id="deckFrame">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 20%"></div></div>
+
+      <div class="viewport">
+        <!-- SLIDE 1: CHÀO MỪNG & MỤC TIÊU -->
+        <section class="slide is-active" data-title="01 · Chào mừng &amp; Mục tiêu Buổi 0 (Onboard)">
+          <div class="slide-body">
+            <div class="grid-asym">
+              <div>
+                <span class="hero-pill">BUỔI 0 (KICK-OFF) · ZCLASS.ZORINLAB.SPACE</span>
+                <h1 class="hero-title">Onboard <span>zClass</span> &amp;<br />Coding Agent Audit</h1>
+                <p style="font-size: 14.2px; color: var(--fg-muted); max-width: 54ch;">
+                  Chào mừng bạn đến với học phần <strong>Phân tích Dữ liệu bằng Python (Z-Store 2026)</strong>. Buổi 0 giúp bạn cài đặt dứt điểm môi trường, gắn API Key zClass an toàn ngoài repo và chạy thử <strong>nhật ký prompt SHA-256</strong> để mọi buổi lab sau chạy mượt ngay từ phút đầu.
+                </p>
+
+                <div class="kpi-row">
+                  <div class="kpi-box"><div class="kpi-val">15–20p</div><div class="kpi-lbl">Làm 1 lần duy nhất</div></div>
+                  <div class="kpi-box"><div class="kpi-val">lab00</div><div class="kpi-lbl">Mã kick-off thử log</div></div>
+                  <div class="kpi-box"><div class="kpi-val">3 CLI</div><div class="kpi-lbl">Claude · Codex · Antigravity</div></div>
+                </div>
+              </div>
+
+              <div class="card card-teal">
+                <div class="card-title">Bạn sẽ đạt được gì sau buổi Onboard?</div>
+                <ul class="clean-list">
+                  <li><strong>Tài khoản zClass sẵn sàng:</strong> đăng nhập GitHub, liên kết đúng <code>MSSV</code>, Họ tên và Lớp.</li>
+                  <li><strong>Máy cá nhân chuẩn hóa:</strong> cài <code>Git</code>, <code>uv</code> (Python 3.12) và bật hook <code>.githooks/pre-commit</code> trong repo bài lab (không sửa đổi cấu hình Git cá nhân của bạn).</li>
+                  <li><strong>API Key lưu an toàn ngoài repo:</strong> tại <code>~/.zstore-lab/credentials.json</code>, xác thực thật qua <code>/api/v1/me</code>.</li>
+                  <li><strong>Chạy thử Coding Agent &amp; thấy log lên web:</strong> thử trên <code>sandbox/hello_zstore.py</code> và xác nhận dấu xanh <strong>Hợp lệ</strong> trên zClass.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: LỘ TRÌNH 5 BƯỚC ONBOARD -->
+        <section class="slide" data-title="02 · Lộ trình 5 bước Onboard từ 0 → 100%">
+          <div class="kicker">02 · LỘ TRÌNH THỰC HIỆN</div>
+          <h2 class="slide-title">5 bước thiết lập trọn gói — làm theo đúng thứ tự</h2>
+          <p class="slide-lead">Chi tiết từng lệnh theo hệ điều hành (Windows PowerShell &amp; macOS/Linux) có tại <code>README.md</code> và trang <code>zclass.zorinlab.space/student/onboard</code>.</p>
+
+          <div class="slide-body">
+            <div class="grid-5">
+              <div class="card card-teal">
+                <span class="step-num">1</span>
+                <div class="card-title">Đăng nhập zClass</div>
+                <p>Vào <code>zclass.zorinlab.space</code>, đăng nhập <strong>GitHub</strong>, gắn đúng <code>MSSV</code>, Họ tên và Lớp (chỉ làm 1 lần).</p>
+              </div>
+              <div class="card card-teal">
+                <span class="step-num">2</span>
+                <div class="card-title">Clone &amp; Khởi tạo</div>
+                <p>Clone repo <code>onboard-zclass</code> vào đường dẫn ngắn không dấu (vd. <code>C:\zstore\</code>), chạy <code>uv sync</code> &amp; <code>init</code>.</p>
+              </div>
+              <div class="card card-teal">
+                <span class="step-num">3</span>
+                <div class="card-title">Gắn API Key zClass</div>
+                <p>Tạo API Key ở mục <strong>Thiết lập CLI</strong>, chạy <code>auth --key ...</code> để xác thực &amp; lưu khóa an toàn ngoài repo.</p>
+              </div>
+              <div class="card card-teal">
+                <span class="step-num">4</span>
+                <div class="card-title">Khám máy <code>doctor</code></div>
+                <p>Chạy <code>onboard.py doctor</code> kiểm tra 12 hạng mục đều xanh <code>[OK]</code> và kiểm tra Coding Agent đã cài.</p>
+              </div>
+              <div class="card card-blue">
+                <span class="step-num" style="background: var(--blue);">5</span>
+                <div class="card-title">Kick-off <code>lab00</code></div>
+                <p>Thử gõ 1–2 prompt trên <code>sandbox/hello_zstore.py</code>, chạy <code>check-prompts</code> + <code>sync-logs</code> và kiểm tra trên web.</p>
+              </div>
+            </div>
+
+            <div class="card card-amber" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div>
+                <div class="card-title" style="margin-bottom:2px;">Mẹo nhanh 1 lệnh cho người mới (Script tương tác)</div>
+                <p>Chạy <code>powershell -ExecutionPolicy Bypass -File scripts/onboard.ps1</code> (Windows) hoặc <code>bash scripts/onboard.sh</code> (macOS/Linux) để máy tự dẫn từng bước.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: BỘ LỆNH CỐT LÕI & BẢO MẬT API KEY -->
+        <section class="slide" data-title="03 · Bộ lệnh cốt lõi &amp; Lưu API Key an toàn">
+          <div class="kicker">03 · BỘ LỆNH &amp; BẢO MẬT</div>
+          <h2 class="slide-title">Các lệnh chuẩn &amp; Cơ chế lưu API Key an toàn ngoài repo</h2>
+          <p class="slide-lead">Mọi thao tác CLI chạy từ <strong>thư mục gốc repo</strong>. Trên Windows nên dùng <code>uv run python tools/onboard.py ...</code> để tránh lỗi đường dẫn có dấu cách.</p>
+
+          <div class="slide-body">
+            <div class="grid-asym">
+              <div class="code-block">
+                <div><span class="c"># 1. Cài môi trường &amp; bật git hooks + gắn lab00</span></div>
+                <div><span class="p">$ </span>uv sync</div>
+                <div><span class="p">$ </span>uv run python tools/onboard.py init</div>
+                <div style="margin-top:7px;"><span class="c"># 2. Xác thực /api/v1/me &amp; lưu API Key ngoài repo</span></div>
+                <div><span class="p">$ </span>uv run python tools/onboard.py auth \</div>
+                <div>    --url https://zclass.zorinlab.space \</div>
+                <div>    --key <span class="k">&lt;API_KEY&gt;</span></div>
+                <div style="margin-top:7px;"><span class="c"># 3. Kiểm tra danh tính key &amp; chẩn đoán môi trường</span></div>
+                <div><span class="p">$ </span>uv run python tools/onboard.py whoami</div>
+                <div><span class="p">$ </span>uv run python tools/onboard.py doctor</div>
+                <div style="margin-top:7px;"><span class="c"># 4. Kiểm thử đường ống Prompt Log kick-off (lab00)</span></div>
+                <div><span class="p">$ </span>uv run python tools/onboard.py kickoff --lab lab00 --accept</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card card-teal">
+                  <div class="card-title">Lệnh <code>whoami</code> dùng để làm gì?</div>
+                  <p>Gọi <code>GET /api/v1/me</code> bằng API Key đang lưu trên máy để hiển thị đúng <strong>Họ tên, MSSV, Lớp, GitHub</strong> đang gắn trên zClass — giúp bạn kiểm tra chắc chắn key không bị nhầm tài khoản mà <strong>không đụng vào</strong> cấu hình Git cá nhân.</p>
+                </div>
+                <div class="card card-rose">
+                  <div class="card-title">Nguyên tắc vàng về API Key (<code>zst_live_...</code>)</div>
+                  <ul class="clean-list">
+                    <li>Key được lưu tại <code>~/.zstore-lab/credentials.json</code> (<strong>bên ngoài</strong> thư mục repo Git).</li>
+                    <li><strong>Tuyệt đối không</strong> dán API Key vào code, <code>README</code>, hay commit lên GitHub.</li>
+                    <li>Nếu lỡ lộ key → vào <strong>Thiết lập CLI</strong> bấm <strong>Thu hồi</strong> và tạo key mới ngay.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: CODING AGENT & BÀI TẬP KICK-OFF -->
+        <section class="slide" data-title="04 · Thiết lập Coding Agent &amp; Thử nghiệm Kick-off">
+          <div class="kicker">04 · CODING AGENT &amp; KICK-OFF</div>
+          <h2 class="slide-title">Chọn 1 trong 3 Coding Agent &amp; Chạy thử trên <code>sandbox/</code></h2>
+          <p class="slide-lead">Luôn mở Coding Agent tại <strong>thư mục gốc repo</strong> để hook <code>tools/promptlog/log_prompt.py</code> tự động ghi log vào <code>prompts/lab00/</code> và đẩy lên zClass.</p>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card card-teal">
+                <span class="badge">CLAUDE CODE</span>
+                <div class="card-title">Hook: <code>.claude/settings.json</code></div>
+                <p>Chạy lệnh <code>claude</code> tại gốc repo. Hook tự kích hoạt trước/sau mỗi lượt prompt, ghi log SHA-256 và tự đẩy lên zClass.</p>
+              </div>
+              <div class="card card-amber">
+                <span class="badge" style="background:var(--amber-soft);color:#92400E;border-color:var(--amber-border);">CODEX CLI</span>
+                <div class="card-title">Hook: <code>.codex/hooks.json</code></div>
+                <p>Chạy <code>codex</code> tại gốc repo. <strong>Bắt buộc chọn "Trust project"</strong> khi Codex hỏi lần đầu — nếu không Trust, hook cục bộ sẽ bị tắt!</p>
+              </div>
+              <div class="card card-blue">
+                <span class="badge" style="background:var(--blue-soft);color:#1E3A8A;border-color:var(--blue-border);">ANTIGRAVITY APP / CLI (agy)</span>
+                <div class="card-title">Hook: <code>.agents/hooks.json</code></div>
+                <p>Mở thư mục gốc repo. Nếu môi trường IDE không tự chạy hook, nhắc Agent gọi dự phòng <code>log_prompt.py --phase before</code> kèm <code>--model</code>.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card-teal">
+                <div class="card-title">Prompt mẫu gửi thử cho Coding Agent (Kick-off <code>lab00</code>)</div>
+                <p style="font-style:italic;background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:8px;padding:9px 11px;">
+                  "Hãy đọc <code>sandbox/hello_zstore.py</code>, giải thích từng hàm bằng tiếng Việt, hoàn thiện <code>format_student_badge</code> và <code>extract_last_digit_seed</code> rồi chạy <code>uv run pytest sandbox/</code> để kiểm chứng."
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-title">Xác nhận kick-off thành công 100%</div>
+                <ul class="check-list">
+                  <li><span class="check-box">✓</span><span><code>uv run pytest sandbox/</code> đạt <strong>PASS</strong>.</span></li>
+                  <li><span class="check-box">✓</span><span>Thư mục <code>prompts/lab00/</code> có file <code>&lt;YYYY-MM-DD&gt;.jsonl</code> không rỗng.</span></li>
+                  <li><span class="check-box">✓</span><span><code>check-prompts</code> + <code>sync-logs</code> báo <code>[OK]</code> và thấy dòng log xanh <strong>Hợp lệ</strong> tại <code>/student/logs</code>.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: THANG ĐIỂM 85/10/5, PRE-COMMIT & LỖI THƯỜNG GẶP -->
+        <section class="slide" data-title="05 · Thang điểm 100đ, Pre-commit &amp; Lỗi thường gặp">
+          <div class="kicker">05 · QUY ƯỚC CHẤM ĐIỂM &amp; XỬ LÝ SỰ CỐ</div>
+          <h2 class="slide-title">Thang điểm 100đ toàn khóa &amp; Top lỗi hay gặp nhất</h2>
+          <p class="slide-lead">Chi tiết 12 tình huống lỗi Windows/macOS/Linux xem đầy đủ trong <code>TROUBLESHOOTING.md</code>.</p>
+
+          <div class="slide-body">
+            <div class="grid-asym">
+              <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:18px;">
+                  <svg viewBox="0 0 180 180" width="136" height="136" style="flex-shrink:0;" role="img" aria-label="Thang điểm: 85đ Code và Test ẩn, 10đ REFLECTION.md và slide.html, 5đ Prompt Log">
+                    <circle cx="90" cy="90" r="64" fill="none" stroke="#E2E8F0" stroke-width="24"></circle>
+                    <circle cx="90" cy="90" r="64" fill="none" stroke="#0F766E" stroke-width="24" stroke-dasharray="341.80 402.12" stroke-dashoffset="0" transform="rotate(-90 90 90)"></circle>
+                    <circle cx="90" cy="90" r="64" fill="none" stroke="#1E40AF" stroke-width="24" stroke-dasharray="40.21 402.12" stroke-dashoffset="-341.80" transform="rotate(-90 90 90)"></circle>
+                    <circle cx="90" cy="90" r="64" fill="none" stroke="#D97706" stroke-width="24" stroke-dasharray="20.11 402.12" stroke-dashoffset="-382.01" transform="rotate(-90 90 90)"></circle>
+                    <text x="90" y="95" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="23" font-weight="800" fill="#0F172A">100đ</text>
+                  </svg>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:8px;font-size:12.6px;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;"><span><strong style="color:#0F766E;">●</strong> Code &amp; Test chấm ẩn</span><strong>85đ</strong></div>
+                    <div style="display:flex;justify-content:space-between;gap:8px;"><span><strong style="color:#1E40AF;">●</strong> <code>REFLECTION.md</code> + <code>slide.html</code></span><strong>10đ</strong></div>
+                    <div style="display:flex;justify-content:space-between;gap:8px;"><span><strong style="color:#D97706;">●</strong> Prompt Log (SHA-256)</span><strong>5đ</strong></div>
+                  </div>
+                </div>
+                <div style="font-size:12px;color:var(--fg-muted);border-top:1px solid #E2E8F0;padding-top:8px;">
+                  <strong>Khi bạn <code>git commit</code>:</strong> hook <code>.githooks/pre-commit</code> tự kiểm tra chữ ký SHA-256 trong <code>prompts/</code> và tự <code>git add prompts/</code>. Tuyệt đối không sửa tay file <code>.jsonl</code> hay tắt hook.
+                </div>
+              </div>
+
+              <div class="card" style="padding:10px 12px;">
+                <div class="card-title" style="margin-bottom:6px;">Xử lý nhanh 6 lỗi hay gặp nhất</div>
+                <table class="data-table">
+                  <thead><tr><th style="width:34%;">Triệu chứng / Mã lỗi</th><th>Cách sửa nhanh</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>uv</code> not recognized</td><td>Đóng và mở lại Terminal sau khi cài <code>uv</code>.</td></tr>
+                    <tr><td>PowerShell chặn script</td><td>Chạy <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</td></tr>
+                    <tr><td><code>HTTP 401</code></td><td>API Key sai/bị thu hồi → tạo key mới ở <code>/student/keys</code> rồi chạy lại <code>auth</code>.</td></tr>
+                    <tr><td><code>HTTP 403</code></td><td>Chưa liên kết MSSV hoặc chưa bấm <strong>Nhận bài</strong> <code>lab00</code> trên zClass.</td></tr>
+                    <tr><td><code>prompts/</code> vẫn trống</td><td>Mở Agent ở <strong>gốc repo</strong> + chọn <strong>Trust project</strong> (Codex); kiểm tra <code>.lab/current</code>.</td></tr>
+                    <tr><td>Mất mạng / <code>HTTP 429</code></td><td>Log đã lưu tạm ở <code>.lab/pending_sync.jsonl</code> → chạy bù <code>sync-logs</code> khi có mạng.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="deck-footer">
+        <span id="footerTitle">01 · Chào mừng &amp; Mục tiêu Buổi 0 (Onboard)</span>
+        <span class="footer-keys"><kbd>←</kbd> <kbd>→</kbd> Chuyển trang · <kbd>O</kbd> Mục lục · <kbd>F</kbd> Toàn màn hình</span>
+      </footer>
+    </div>
+  </main>
+
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewHeading">
+    <div class="overview-dialog">
+      <div class="overview-header">
+        <strong id="overviewHeading" style="color: var(--fg);">Mục lục — Onboard zClass (Buổi 0)</strong>
+        <button type="button" class="btn" id="btnCloseOverview">Đóng (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const counter = document.getElementById('counter');
+      const progressFill = document.getElementById('progressFill');
+      const footerTitle = document.getElementById('footerTitle');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const deckFrame = document.getElementById('deckFrame');
+      let idx = 0;
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        slides[idx].scrollTop = 0;
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+        progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+        footerTitle.textContent = slides[idx].dataset.title || '';
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === slides.length - 1;
+      }
+      function goTo(n) { idx = Math.max(0, Math.min(n, slides.length - 1)); render(); }
+      function openOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'thumb-card' + (i === idx ? ' is-current' : '');
+          b.innerHTML = `<div class="thumb-num">SLIDE 0${i + 1}</div><div class="thumb-title">${s.dataset.title || ''}</div>`;
+          b.addEventListener('click', () => { goTo(i); closeOverview(); });
+          overviewGrid.appendChild(b);
+        });
+        overviewModal.classList.add('is-open');
+        btnCloseOverview.focus();
+      }
+      function closeOverview() { overviewModal.classList.remove('is-open'); btnOverview.focus(); }
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+
+      btnPrev.addEventListener('click', () => goTo(idx - 1));
+      btnNext.addEventListener('click', () => goTo(idx + 1));
+      btnOverview.addEventListener('click', openOverview);
+      btnCloseOverview.addEventListener('click', closeOverview);
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) closeOverview(); });
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('is-open')) { if (e.key === 'Escape') closeOverview(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(idx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); openOverview(); }
+        else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+      });
+
+      let startX = 0;
+      deckFrame.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      deckFrame.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 48) goTo(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      render();
+    })();
+  </script>
+</body>
+</html>

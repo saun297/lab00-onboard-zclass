@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/promptlog/log_prompt.py --tool codex --phase before"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/promptlog/log_prompt.py --tool codex --phase after"
+          }
+        ]
+      }
+    ]
+  }
+}
